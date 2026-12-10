@@ -5,9 +5,9 @@ import numpy as np
 from scipy.signal import detrend, periodogram
 
 import config as cfg
-from .stage1_video_extraction import validate_clock
-from .stage6_pos_signal_extraction import runs
-from .stage9_heart_rate_estimation import select_peak
+from .stage01_video_extraction import validate_clock
+from .stage06_pos_signal_extraction import runs
+from .stage09_heart_rate_estimation import select_peak
 
 
 @dataclass(frozen=True)

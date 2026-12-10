@@ -2,7 +2,7 @@
 
 You can follow this guide with basic Python. All small calculations marked **Example** use made-up numbers. The **Demonstration results** section uses saved measurements from the selected development recording.
 
-The saved demonstration figures, code and configuration are included in this project. To run prediction on a recording, supply an authorized video. To evaluate the predictions, also supply its paired contact waveform. [Input layout](datasets/subject_04/README.md)
+The saved demonstration figures, code and configuration are included in this project. To run prediction on a recording, supply an authorized video. To evaluate the predictions, also supply its paired contact waveform. [Input layout](datasets/subject_04/VIDEO_PLACEHOLDER.md)
 
 ## 1. From a heartbeat to a camera measurement
 
@@ -38,7 +38,7 @@ Start in this folder on Windows with 64-bit Python 3.13 and the dependencies in 
 .\.venv\Scripts\python.exe main.py evaluate --predictions results/new_run --reference datasets/subject_04/ground_truth.txt --save-visuals
 ```
 
-The first command only needs the video. The second uses the completed run and its paired reference. You can point either command at an input stored elsewhere. Existing output folders are rejected. The optional `--save-visuals` flag creates pictures for inspection and the tables and arrays are written either way. Use `--primary-only` on the prediction command if only the primary window schedule is needed. [Command entry point](main.py) · [Input layout](datasets/subject_04/README.md)
+The first command only needs the video. The second uses the completed run and its paired reference. You can point either command at an input stored elsewhere. Existing output folders are rejected. The optional `--save-visuals` flag creates pictures for inspection and the tables and arrays are written either way. Use `--primary-only` on the prediction command if only the primary window schedule is needed. [Command entry point](main.py) · [Input layout](datasets/subject_04/VIDEO_PLACEHOLDER.md)
 
 ## 3. Stage 1 · Read the video in order
 
@@ -52,7 +52,7 @@ For each frame the code records its position in the sequence, the decoder time a
 
 **Output.** Native frames feed stages 2 and 3 as they are decoded. The saved timestamp table feeds window planning. In the demonstration, the video was **640 × 480**, **2,016 frames** at **29.505479 FPS**. Frame count divided by FPS gives **68.326293 s** of nominal duration. The first-to-last decoder timestamp span was **68.292401 s**. The duration counts one frame interval per frame, while the span measures the time between the first and last sample.
 
-[Implementation](pipeline/stage1_video_extraction.py) · [Run metadata](results/subject_04/stage1_video_extraction/video_metadata.json) · [Figure showing sampled frames](results/subject_04/stage1_video_extraction/sample_frames.png)
+[Implementation](pipeline/stage01_video_extraction.py) · [Run metadata](results/subject_04/stage01_video_extraction/video_metadata.json) · [Figure showing sampled frames](results/subject_04/stage01_video_extraction/sample_frames.png)
 
 ## 4. Stage 2 · Split each frame into SLIC superpixels
 
@@ -74,7 +74,7 @@ C C C B B
 
 **Output.** A label at every pixel tells stage 3 which original pixels to average. The run also saves region counts and the side-length setting.
 
-[Implementation](pipeline/stage2_superpixel_segmentation.py) · [SLIC figure](results/subject_04/stage2_superpixel_segmentation/segmentation.png) · [Counts by frame](results/subject_04/stage2_superpixel_segmentation/superpixel_counts.csv)
+[Implementation](pipeline/stage02_superpixel_segmentation.py) · [SLIC figure](results/subject_04/stage02_superpixel_segmentation/segmentation.png) · [Counts by frame](results/subject_04/stage02_superpixel_segmentation/superpixel_counts.csv)
 
 ## 5. Stage 3 · Measure the original RGB of each superpixel
 
@@ -86,7 +86,7 @@ A mean-colour picture paints each patch with its measured mean so we can see wha
 
 **Output.** About 150 rows of `(R, G, B, pixel area)` per frame. Frame 0 supplied 146 rows. The full demonstration supplied **298,451** region observations. Stage 4 uses their colour and area.
 
-[Implementation](pipeline/stage3_rgb_extraction.py) · [Mean-colour figure](results/subject_04/stage3_rgb_extraction/mean_superpixel_colours.png) · [Area histogram](results/subject_04/stage3_rgb_extraction/area_distribution.png)
+[Implementation](pipeline/stage03_rgb_extraction.py) · [Mean-colour figure](results/subject_04/stage03_rgb_extraction/mean_superpixel_colours.png) · [Area histogram](results/subject_04/stage03_rgb_extraction/area_distribution.png)
 
 ## 6. Stage 4 · Put patches into fixed colour groups
 
@@ -133,7 +133,7 @@ A maximum-membership overlay displays each region with the single colour of its 
 
 **Output.** The group prototypes, memberships and per-frame pooled RGB and areas. Stage 5 arranges these measurements over time.
 
-[Implementation](pipeline/stage4_colour_grouping.py) · [Prototype swatches](results/subject_04/stage4_colour_grouping/prototype_swatches.png) · [Maximum-membership display](results/subject_04/stage4_colour_grouping/max_membership_overlay.png) · [Soft heatmaps](results/subject_04/stage4_colour_grouping/soft_membership_heatmaps.png)
+[Implementation](pipeline/stage04_colour_grouping.py) · [Prototype swatches](results/subject_04/stage04_colour_grouping/prototype_swatches.png) · [Maximum-membership display](results/subject_04/stage04_colour_grouping/max_membership_overlay.png) · [Soft heatmaps](results/subject_04/stage04_colour_grouping/soft_membership_heatmaps.png)
 
 ## 7. Stage 5 · Build red, green and blue histories
 
@@ -154,7 +154,7 @@ The frame needs measured regions covering at least **99%** of its pixel area and
 
 **Output.** The RGB arrays and support measurements. Stage 6 takes one group's three RGB columns at a time.
 
-[Implementation](pipeline/stage5_temporal_signals.py) · [Group RGB figure](results/subject_04/stage5_temporal_signals/all_group_rgb.png) · [Area and availability figure](results/subject_04/stage5_temporal_signals/group_area_and_availability.png)
+[Implementation](pipeline/stage05_temporal_signals.py) · [Group RGB figure](results/subject_04/stage05_temporal_signals/all_group_rgb.png) · [Area and availability figure](results/subject_04/stage05_temporal_signals/group_area_and_availability.png)
 
 ## 8. Stage 6 · Turn each group's RGB into a POS pulse trace
 
@@ -208,7 +208,7 @@ These auxiliary calculations determine where an FFT may be taken. The FFT uses t
 
 **Output.** Up to **eight candidate pulse signals**, one per group, with sample counts, status, edge distances and admission flags. Three RGB channels go into POS for each group and one pulse trace comes out. The trace contains possible pulse information and can still contain periodic interference.
 
-[Implementation](pipeline/stage6_pos_signal_extraction.py) · [POS block figure](results/subject_04/stage6_pos_signal_extraction/pos_block.png) · [Pulse and alpha figure](results/subject_04/stage6_pos_signal_extraction/pulses_and_alpha.png) · [Butterworth response](results/subject_04/stage6_pos_signal_extraction/butterworth_response.png)
+[Implementation](pipeline/stage06_pos_signal_extraction.py) · [POS block figure](results/subject_04/stage06_pos_signal_extraction/pos_block.png) · [Pulse and alpha figure](results/subject_04/stage06_pos_signal_extraction/pulses_and_alpha.png) · [Butterworth response](results/subject_04/stage06_pos_signal_extraction/butterworth_response.png)
 
 ## 9. Stage 7 · Find repeating patterns with the FFT
 
@@ -244,7 +244,7 @@ The **native bin spacing** is `FPS / retained sample count`. A full 20-second si
 
 **Output.** Up to **eight power spectra per window**, with many frequencies in each spectrum. The saved results include native power density and mass, eligible interior bounds and peak diagnostics. Stage 8 uses the normalized common-grid spectra.
 
-[Implementation](pipeline/stage7_frequency_analysis.py) · [FFT figure](results/subject_04/stage7_frequency_analysis/frequency_spectra.png)
+[Implementation](pipeline/stage07_frequency_analysis.py) · [FFT figure](results/subject_04/stage07_frequency_analysis/frequency_spectra.png)
 
 ## 10. Stage 8 · Combine the group spectra bin by bin
 
@@ -267,7 +267,7 @@ At least **two eligible groups** are needed. The code counts how many eligible g
 
 **Output.** A combined spectrum, normalized weights, shared coverage and a validity reason when applicable. Stage 9 checks the strongest bin. A spectrum can be saved for inspection even if its coverage is too low for a BPM estimate.
 
-[Implementation](pipeline/stage8_spectral_aggregation.py) · [Aggregation figure](results/subject_04/stage8_spectral_aggregation/spectral_aggregation.png)
+[Implementation](pipeline/stage08_spectral_aggregation.py) · [Aggregation figure](results/subject_04/stage08_spectral_aggregation/spectral_aggregation.png)
 
 ## 11. Stage 9 · Turn the strongest valid peak into BPM
 
@@ -279,7 +279,7 @@ The peak finder also saves up to three strong local candidates at least **0.10 H
 
 **Output.** One optional BPM per planned window. The prediction row includes its time bounds, first and last frame indices, centre time, count of eligible groups, coverage, peak and any reason for an **abstention**, which is a deliberate missing estimate. The completed run saves the prediction table, window plan and input/configuration provenance. A receipt seals those three files using SHA-256 checksums, digital fingerprints that detect changes on rereading. Stage 10 uses the sealed window plan and predictions.
 
-[Implementation](pipeline/stage9_heart_rate_estimation.py) · [Receipt code](utils/file_handling.py) · [Peak and BPM timeline](results/subject_04/stage9_heart_rate_estimation/heart_rate.png)
+[Implementation](pipeline/stage09_heart_rate_estimation.py) · [Receipt code](utils/file_handling.py) · [Peak and BPM timeline](results/subject_04/stage09_heart_rate_estimation/heart_rate.png)
 
 ## 12. Stage 10 · Compare predictions with contact PPG
 

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .stage4_colour_grouping import pool
+from .stage04_colour_grouping import pool
 
 
 @dataclass

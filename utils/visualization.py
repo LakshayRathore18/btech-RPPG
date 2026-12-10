@@ -8,8 +8,8 @@ from matplotlib.ticker import MaxNLocator
 from scipy.signal import sosfreqz
 
 import config as cfg
-from pipeline.stage2_superpixel_segmentation import boundary_overlay
-from pipeline.stage6_pos_signal_extraction import filter_sections
+from pipeline.stage02_superpixel_segmentation import boundary_overlay
+from pipeline.stage06_pos_signal_extraction import filter_sections
 
 GROUP = ("#0072b2", "#d55e00", "#009e73", "#cc79a7", "#e69f00", "#332288", "#44aa99", "#882255")
 CHANNEL = ("#bd362f", "#008553", "#376eac")

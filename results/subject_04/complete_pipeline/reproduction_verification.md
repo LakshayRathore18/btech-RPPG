@@ -2,6 +2,8 @@
 
 This run used the authorized `subject_04_placeholder` video and its paired contact file. The raw video and reference fingerprints and file sizes matched the existing local intake manifest. The prediction receipt was verified before any reference bytes were opened. A separate evaluation process then checked the reference fingerprint and computed contact FFT rates on the frozen window plan.
 
+The stage directories were later renamed to sort as `stage01` through `stage10`. The prediction receipt records the renamed CSV path, and the evaluation receipt records the updated prediction receipt checksum. The saved predictions, evaluation tables, and figures retain their original bytes.
+
 ## Execution
 
 These commands reproduce the run in a new output directory using 64-bit Python 3.13 and the pinned dependencies. Supply the authorized video and its paired contact file before running them. [Dataset instructions](../../../datasets/subject_04/VIDEO_PLACEHOLDER.md)
@@ -17,7 +19,7 @@ $env:MKL_NUM_THREADS = '1'
 
 Prediction took **507.64 s** including video hashing, decoding, analysis, figure export and sealing. Separate evaluation took **10.88 s** including figure export. The fresh pinned environment passed `pip check`, and all **13** regression tests passed in **38.90 s**.
 
-Windows Media Foundation decoded **2,016** frames at **29.505479 FPS**, **640 × 480**. Nominal duration was **68.326293 s** and the decoder timestamp span was **68.292401 s**. Native frame 0 had **146** connected superpixels with a **45 px** SLIC region size. Counts across the video ranged from **142 to 156**, with a median of **148**. Area was conserved on every frame. Maximum frame RGB conservation error was zero. The eight fixed prototypes used the first **60** frames. [Metadata](../stage1_video_extraction/video_metadata.json) · [Superpixel counts](../stage2_superpixel_segmentation/superpixel_counts.csv) · [Calibration](../stage4_colour_grouping/calibration.json)
+Windows Media Foundation decoded **2,016** frames at **29.505479 FPS**, **640 × 480**. Nominal duration was **68.326293 s** and the decoder timestamp span was **68.292401 s**. Native frame 0 had **146** connected superpixels with a **45 px** SLIC region size. Counts across the video ranged from **142 to 156**, with a median of **148**. Area was conserved on every frame. Maximum frame RGB conservation error was zero. The eight fixed prototypes used the first **60** frames. [Metadata](../stage01_video_extraction/video_metadata.json) · [Superpixel counts](../stage02_superpixel_segmentation/superpixel_counts.csv) · [Calibration](../stage04_colour_grouping/calibration.json)
 
 ## Numerical verification
 

@@ -12,23 +12,23 @@ import numpy as np
 import scipy
 
 import config as cfg
-from pipeline.stage1_video_extraction import video_frames
-from pipeline.stage2_superpixel_segmentation import segment_frame
-from pipeline.stage3_rgb_extraction import reduce_rgb
-from pipeline.stage4_colour_grouping import calibrate, memberships
-from pipeline.stage5_temporal_signals import build_signals
-from pipeline.stage6_pos_signal_extraction import extract_pos
-from pipeline.stage7_frequency_analysis import plan_windows, window_spectrum
-from pipeline.stage8_spectral_aggregation import aggregate_spectra
-from pipeline.stage9_heart_rate_estimation import estimate
+from pipeline.stage01_video_extraction import video_frames
+from pipeline.stage02_superpixel_segmentation import segment_frame
+from pipeline.stage03_rgb_extraction import reduce_rgb
+from pipeline.stage04_colour_grouping import calibrate, memberships
+from pipeline.stage05_temporal_signals import build_signals
+from pipeline.stage06_pos_signal_extraction import extract_pos
+from pipeline.stage07_frequency_analysis import plan_windows, window_spectrum
+from pipeline.stage08_spectral_aggregation import aggregate_spectra
+from pipeline.stage09_heart_rate_estimation import estimate
 from utils.file_handling import (PREDICTION_FIELDS, WINDOW_KEY, digest, freeze_predictions,
                                  fresh_directory, write_csv, write_json)
 
 
 STAGE_NAMES = (
-    "stage1_video_extraction", "stage2_superpixel_segmentation", "stage3_rgb_extraction",
-    "stage4_colour_grouping", "stage5_temporal_signals", "stage6_pos_signal_extraction",
-    "stage7_frequency_analysis", "stage8_spectral_aggregation", "stage9_heart_rate_estimation"
+    "stage01_video_extraction", "stage02_superpixel_segmentation", "stage03_rgb_extraction",
+    "stage04_colour_grouping", "stage05_temporal_signals", "stage06_pos_signal_extraction",
+    "stage07_frequency_analysis", "stage08_spectral_aggregation", "stage09_heart_rate_estimation"
 )
 
 

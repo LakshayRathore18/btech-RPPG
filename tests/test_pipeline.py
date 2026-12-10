@@ -6,14 +6,14 @@ from scipy.signal import sosfiltfilt
 
 import config as cfg
 from main import predict_windows
-from pipeline.stage2_superpixel_segmentation import connected_labels, segment_frame
-from pipeline.stage3_rgb_extraction import reduce_rgb
-from pipeline.stage4_colour_grouping import calibrate, fit_centres, memberships, pool
-from pipeline.stage5_temporal_signals import build_signals
-from pipeline.stage6_pos_signal_extraction import extract_pos, filter_sections, postfilter
-from pipeline.stage7_frequency_analysis import Window, group_spectrum, plan_windows
-from pipeline.stage8_spectral_aggregation import aggregate_spectra
-from pipeline.stage9_heart_rate_estimation import estimate, select_peak
+from pipeline.stage02_superpixel_segmentation import connected_labels, segment_frame
+from pipeline.stage03_rgb_extraction import reduce_rgb
+from pipeline.stage04_colour_grouping import calibrate, fit_centres, memberships, pool
+from pipeline.stage05_temporal_signals import build_signals
+from pipeline.stage06_pos_signal_extraction import extract_pos, filter_sections, postfilter
+from pipeline.stage07_frequency_analysis import Window, group_spectrum, plan_windows
+from pipeline.stage08_spectral_aggregation import aggregate_spectra
+from pipeline.stage09_heart_rate_estimation import estimate, select_peak
 from pipeline.stage10_evaluation import contact_fft, evaluation_metrics, parse_reference
 
 

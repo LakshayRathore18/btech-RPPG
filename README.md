@@ -24,7 +24,7 @@ The verified environment uses OpenCV contrib 5.1.0.95 for SLIC and Media Foundat
 
 ## Input
 
-Place authorized inputs under `datasets/subject_04/` to follow the commands below. The upload contains the figures and compact results. Supply the original video and paired contact reference locally to reproduce the selected run. [Dataset layout](datasets/subject_04/README.md) · [Recording metadata and dataset access](datasets/subject_04/VIDEO_PLACEHOLDER.md)
+Place authorized inputs under `datasets/subject_04/` to follow the commands below. The upload contains the figures and compact results. Supply the original video and paired contact reference locally to reproduce the selected run. [Dataset layout, recording metadata and access](datasets/subject_04/VIDEO_PLACEHOLDER.md)
 
 For other authorized inputs, use a fixed-resolution video with frame count and FPS metadata, finite, regularly spaced Media Foundation timestamps and at least one complete 20-second window. The synthetic regression fixture uses constant-rate MJPG AVI. Evaluation uses the waveform and timestamps from the paired contact file.
 
@@ -66,15 +66,15 @@ The saved evaluation includes the BPM and signed error for every window. [Window
 
 | Result subdirectory | Included outputs |
 | --- | --- |
-| [1. Video extraction](results/subject_04/stage1_video_extraction/) | Native decoder metadata, frame times and sampled frames. |
-| [2. Superpixel segmentation](results/subject_04/stage2_superpixel_segmentation/) | SLIC counts by frame, label-map figure and boundary overlay. |
-| [3. RGB extraction](results/subject_04/stage3_rgb_extraction/) | Mean-colour reconstruction, area histogram and frame-zero RGB and area. |
-| [4. Colour grouping](results/subject_04/stage4_colour_grouping/) | Prototype swatches, membership overlay, individual group masks, soft heatmaps and frame-zero memberships. |
-| [5. Temporal signals](results/subject_04/stage5_temporal_signals/) | Group and individual RGB traces, availability and a one-second CSV excerpt. |
-| [6. POS signal extraction](results/subject_04/stage6_pos_signal_extraction/) | Filtered group signals, POS block, alpha excerpt and filter response. |
-| [7. Frequency analysis](results/subject_04/stage7_frequency_analysis/) | Group FFTs, eligibility, power and dominant bins. |
-| [8. Spectral aggregation](results/subject_04/stage8_spectral_aggregation/) | Spectral weighting and combination figure, group weights by window. |
-| [9. Heart rate estimation](results/subject_04/stage9_heart_rate_estimation/) | Peak and BPM timeline, frozen predictions and coverage. |
+| [1. Video extraction](results/subject_04/stage01_video_extraction/) | Native decoder metadata, frame times and sampled frames. |
+| [2. Superpixel segmentation](results/subject_04/stage02_superpixel_segmentation/) | SLIC counts by frame, label-map figure and boundary overlay. |
+| [3. RGB extraction](results/subject_04/stage03_rgb_extraction/) | Mean-colour reconstruction, area histogram and frame-zero RGB and area. |
+| [4. Colour grouping](results/subject_04/stage04_colour_grouping/) | Prototype swatches, membership overlay, individual group masks, soft heatmaps and frame-zero memberships. |
+| [5. Temporal signals](results/subject_04/stage05_temporal_signals/) | Group and individual RGB traces, availability and a one-second CSV excerpt. |
+| [6. POS signal extraction](results/subject_04/stage06_pos_signal_extraction/) | Filtered group signals, POS block, alpha excerpt and filter response. |
+| [7. Frequency analysis](results/subject_04/stage07_frequency_analysis/) | Group FFTs, eligibility, power and dominant bins. |
+| [8. Spectral aggregation](results/subject_04/stage08_spectral_aggregation/) | Spectral weighting and combination figure, group weights by window. |
+| [9. Heart rate estimation](results/subject_04/stage09_heart_rate_estimation/) | Peak and BPM timeline, frozen predictions and coverage. |
 | [10. Evaluation](results/subject_04/stage10_evaluation/) | Predicted and reference BPM, errors, coverage, metrics and evaluation receipt. |
 | [Complete pipeline](results/subject_04/complete_pipeline/) | Composite, methodology SVG, window plan, provenance, prediction receipt and verification. |
 
@@ -82,15 +82,15 @@ The saved evaluation includes the BPM and signed error for every window. [Window
 
 | Stage | Demonstration |
 | --- | --- |
-| 1. Original video frame | ![Original frame at native resolution](results/subject_04/stage1_video_extraction/original_frame.png) |
-| 2. SLIC superpixels | ![SLIC boundaries over frame zero](results/subject_04/stage2_superpixel_segmentation/boundary_overlay.png) |
-| 3. Mean superpixel colour | ![Frame reconstructed from the mean RGB of each superpixel](results/subject_04/stage3_rgb_extraction/mean_superpixel_colours.png) |
-| 4. Eight colour groups | ![Individual maximum-membership masks for all eight colour groups](results/subject_04/stage4_colour_grouping/max_membership_masks.png) |
-| 5. Temporal RGB | ![Temporal red, green and blue signals across the eight groups](results/subject_04/stage5_temporal_signals/all_group_rgb.png) |
-| 6. POS pulse | ![Filtered POS pulse signals and alpha traces](results/subject_04/stage6_pos_signal_extraction/pulses_and_alpha.png) |
-| 7. FFT spectra | ![Native FFT spectra for eligible groups](results/subject_04/stage7_frequency_analysis/frequency_spectra.png) |
-| 8. Weighted aggregation | ![Group weights and the combined frequency spectrum](results/subject_04/stage8_spectral_aggregation/spectral_aggregation.png) |
-| 9. Final BPM | ![Selected peak and estimated BPM across windows](results/subject_04/stage9_heart_rate_estimation/heart_rate.png) |
+| 1. Original video frame | ![Original frame at native resolution](results/subject_04/stage01_video_extraction/original_frame.png) |
+| 2. SLIC superpixels | ![SLIC boundaries over frame zero](results/subject_04/stage02_superpixel_segmentation/boundary_overlay.png) |
+| 3. Mean superpixel colour | ![Frame reconstructed from the mean RGB of each superpixel](results/subject_04/stage03_rgb_extraction/mean_superpixel_colours.png) |
+| 4. Eight colour groups | ![Individual maximum-membership masks for all eight colour groups](results/subject_04/stage04_colour_grouping/max_membership_masks.png) |
+| 5. Temporal RGB | ![Temporal red, green and blue signals across the eight groups](results/subject_04/stage05_temporal_signals/all_group_rgb.png) |
+| 6. POS pulse | ![Filtered POS pulse signals and alpha traces](results/subject_04/stage06_pos_signal_extraction/pulses_and_alpha.png) |
+| 7. FFT spectra | ![Native FFT spectra for eligible groups](results/subject_04/stage07_frequency_analysis/frequency_spectra.png) |
+| 8. Weighted aggregation | ![Group weights and the combined frequency spectrum](results/subject_04/stage08_spectral_aggregation/spectral_aggregation.png) |
+| 9. Final BPM | ![Selected peak and estimated BPM across windows](results/subject_04/stage09_heart_rate_estimation/heart_rate.png) |
 | 10. Predicted versus reference BPM | ![Predicted and contact-reference BPM, errors and coverage](results/subject_04/stage10_evaluation/evaluation.png) |
 
 The primary grid uses 20-second half-open windows with 10-second starts at 0, 10, 20 seconds and so on. The secondary grid has a one-second offset. Use `--primary-only` when reproducing a primary-only schedule. Tables retain window bounds, frame IDs and abstentions. Visuals reuse a representative native frame and the first planned analysis window, while the BPM timeline includes every planned window.

@@ -1,0 +1,13 @@
+{
+  "fps": 29.505479,
+  "width": 640,
+  "height": 480,
+  "header_frames": 2016,
+  "decoded_frames": 2016,
+  "decoder": "MSMF",
+  "nominal_duration_seconds": 68.32629288953417,
+  "first_decoder_seconds": 0.0,
+  "last_decoder_seconds": 68.29240089999999,
+  "decoder_timestamp_span_seconds": 68.29240089999999,
+  "max_rgb_conservation_error": 0.0
+}

@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "planned": 5,
+    "resolved": 5,
+    "abstentions": 0,
+    "coverage": 1.0,
+    "median_bpm": 126.0
+  },
+  "secondary": {
+    "planned": 5,
+    "resolved": 5,
+    "abstentions": 0,
+    "coverage": 1.0,
+    "median_bpm": 126.0
+  }
+}

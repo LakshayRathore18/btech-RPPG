@@ -1,0 +1,8 @@
+# Keep the evaluation figure, receipt, and compact tables.
+*
+!.gitignore
+!/evaluation.png
+!/evaluation_archive_audit.json
+!/evaluation_metrics.csv
+!/evaluation_receipt.json
+!/evaluation_windows.csv

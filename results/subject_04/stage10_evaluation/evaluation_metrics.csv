@@ -1,0 +1,3 @@
+grid,planned,predicted,reference_supported,jointly_supported,within_5_bpm,prediction_coverage,reference_coverage,within_5_fraction_joint,within_5_fraction_planned,mae_bpm,rmse_bpm,bias_bpm
+primary,5,5,5,5,3,1.0,1.0,0.6,0.6,3.561929010033521,4.879423578974351,-3.398502321396916
+secondary,5,5,5,5,3,1.0,1.0,0.6,0.6,4.079287104984331,5.035717104430054,-3.997573760666029

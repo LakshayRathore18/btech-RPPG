@@ -1,0 +1,9 @@
+{
+  "state": "complete",
+  "reference_accessed": false,
+  "sha256": {
+    "stage9_heart_rate_estimation/predictions.csv": "a0bb036182fd58a82f1c06ccd4facf0f731ed6f8dfe9d44f7fa815da32ce69a3",
+    "complete_pipeline/window_plan.json": "d90fbb7644c1221d1359e160f69d31898927a18d1eb52ed5e78290acd3c2c7c1",
+    "complete_pipeline/provenance.json": "75bf9013fa2d050c06d3bb379c91849835951c9f37d67f0822e9186ffc1bbc08"
+  }
+}

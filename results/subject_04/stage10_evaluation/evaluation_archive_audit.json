@@ -1,0 +1,61 @@
+{
+  "matched_window_ids": 10,
+  "reference_support_exact": true,
+  "max_reference_bpm_delta": 0.0,
+  "actual_metrics": [
+    {
+      "grid": "primary",
+      "planned": "5",
+      "predicted": "5",
+      "reference_supported": "5",
+      "jointly_supported": "5",
+      "within_5_bpm": "3",
+      "prediction_coverage": "1.0",
+      "reference_coverage": "1.0",
+      "within_5_fraction_joint": "0.6",
+      "within_5_fraction_planned": "0.6",
+      "mae_bpm": "3.561929010033521",
+      "rmse_bpm": "4.879423578974351",
+      "bias_bpm": "-3.398502321396916"
+    },
+    {
+      "grid": "secondary",
+      "planned": "5",
+      "predicted": "5",
+      "reference_supported": "5",
+      "jointly_supported": "5",
+      "within_5_bpm": "3",
+      "prediction_coverage": "1.0",
+      "reference_coverage": "1.0",
+      "within_5_fraction_joint": "0.6",
+      "within_5_fraction_planned": "0.6",
+      "mae_bpm": "4.079287104984331",
+      "rmse_bpm": "5.035717104430054",
+      "bias_bpm": "-3.997573760666029"
+    }
+  ],
+  "archived_metrics": [
+    {
+      "grid": "primary",
+      "planned": "5",
+      "resolved": "5",
+      "target_supported": "5",
+      "jointly_supported": "5",
+      "mae_bpm": "3.561929010033521",
+      "rmse_bpm": "4.879423578974351",
+      "bias_bpm": "-3.398502321396916",
+      "within_5_count": "3"
+    },
+    {
+      "grid": "secondary",
+      "planned": "5",
+      "resolved": "5",
+      "target_supported": "5",
+      "jointly_supported": "5",
+      "mae_bpm": "4.079287104984331",
+      "rmse_bpm": "5.035717104430054",
+      "bias_bpm": "-3.997573760666029",
+      "within_5_count": "3"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "native_metadata_exact": true,
+  "clock_arrays_exact": true,
+  "window_keys_exact": true,
+  "windows": 10,
+  "frame_zero_superpixel_count": 146,
+  "superpixel_counts": {
+    "minimum": 142,
+    "median": 148.0,
+    "maximum": 156
+  },
+  "calibration_frames": 60,
+  "archived_calibration_frames": 60,
+  "prototype_count": 8,
+  "prototype_match_for_audit": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "prototype_max_chromaticity_distance": 0.0,
+  "memberships": {
+    "normalized_rows": 298451,
+    "max_export_delta": 0.0,
+    "max_row_sum_error": 4.440892098500626e-16
+  },
+  "spatial_archive_comparison": {
+    "frame_zero_decoded_bgr_exact": true,
+    "exact_region_feature_multiset_frames": 2016,
+    "archive_region_rows": 298451,
+    "selected_frame_counts": {
+      "0": {
+        "new": 146,
+        "archive": 146,
+        "exact_area_rgb_rows": 146
+      },
+      "1": {
+        "new": 151,
+        "archive": 151,
+        "exact_area_rgb_rows": 151
+      },
+      "59": {
+        "new": 150,
+        "archive": 150,
+        "exact_area_rgb_rows": 150
+      },
+      "60": {
+        "new": 146,
+        "archive": 146,
+        "exact_area_rgb_rows": 146
+      },
+      "503": {
+        "new": 150,
+        "archive": 150,
+        "exact_area_rgb_rows": 150
+      },
+      "1007": {
+        "new": 145,
+        "archive": 145,
+        "exact_area_rgb_rows": 145
+      },
+      "1511": {
+        "new": 151,
+        "archive": 151,
+        "exact_area_rgb_rows": 151
+      },
+      "2015": {
+        "new": 148,
+        "archive": 148,
+        "exact_area_rgb_rows": 148
+      }
+    },
+    "frame_zero_common_membership_rows": 146,
+    "frame_zero_max_membership_delta": 0.0
+  },
+  "valid_group_samples": 16128,
+  "archived_valid": 16128,
+  "shared_valid_group_samples": 16128,
+  "rgb_mean_abs_delta_0_255": 0.0,
+  "rgb_max_abs_delta_0_255": 0.0,
+  "equal_prediction_count": 10,
+  "equal_peak_count": 10,
+  "group_spectra_compared": 80,
+  "max_group_frequency_or_mass_delta": 0.0,
+  "max_weight_delta": 0.0,
+  "max_aggregate_mass_delta": 0.0,
+  "comparison_sha256": "01f3cd52d72751cc3b00a77c8f5b523e57bf42e3b2d5392c4df7070ede4f8b9f"
+}

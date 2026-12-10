@@ -1,0 +1,13 @@
+{
+  "contact_origin_seconds": 0.0,
+  "contact_samples": 2016,
+  "duplicate_excess_samples": 0,
+  "resample_hz": 30.303030303029153,
+  "reference_name": "ground_truth.txt",
+  "reference_sha256": "d00020d2c0ef73435c7849d4f99b1a4d02ecc4d22f7f8512bce9a2f24305219d",
+  "decoder_origin_seconds": 0.0,
+  "alignment": "first-timestamp rebased nominal-zero with physical synchronization unverified",
+  "prediction_receipt_sha256": "7cd910ea4f1756d90f347cffa4ff1609cab03011fb203485441ff456483dc104",
+  "evaluation_metrics_sha256": "5f17becf612bc54239b1b9105ed4a09c8c5f41016e8c0c431cf7c138e7664d09",
+  "evaluation_windows_sha256": "a82239eebd9192cf116649034d954418c06ea82748fcbb0fe020d6139b6b9ac4"
+}
